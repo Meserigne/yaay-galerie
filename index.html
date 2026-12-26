@@ -542,7 +542,7 @@ const LEGAL = {
     <h3>Identifiants d’entreprise</h3>
     <p>La forme juridique, le numéro d’immatriculation et l’adresse du siège ne sont pas encore publiés sur cette vitrine. Ils seront ajoutés dès qu’ils seront confirmés par YAAY. Aucun numéro fictif n’est indiqué.</p>
     <h3>Hébergement</h3>
-    <p>L’hébergeur du site public sera indiqué ici lors de la mise en ligne. Cette version est une vitrine de présentation.</p>
+    <p>Le site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis. Site : <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a>.</p>
     <h3>Propriété intellectuelle</h3>
     <p>Les textes, le nom YAAY, le logo et les photographies des pièces sont protégés. Toute reproduction sans accord écrit de YAAY est interdite.</p>
     <h3>Nature de la vitrine</h3>
@@ -561,7 +561,8 @@ const LEGAL = {
     <h3>Vos droits</h3>
     <p>Vous pouvez demander l’accès, la correction ou la suppression de vos données en écrivant à contact@yaay.design. Au Sénégal, vous pouvez aussi saisir la Commission de Protection des Données Personnelles.</p>
     <h3>Cookies</h3>
-    <p>Cette vitrine n’utilise pas de cookie publicitaire. Le thème d’affichage est choisi au chargement de la page et n’est pas enregistré.</p>`],
+    <p>Cette vitrine n’utilise pas de cookie publicitaire. Le thème d’affichage est choisi au chargement de la page et n’est pas enregistré.</p>
+    <p>Vercel Web Analytics compte les visites et les pages vues, sans cookie publicitaire. Ces statistiques servent à voir l’usage du site.</p>`],
   retours: ['Retours & Remboursements', `
     <p>Dernière mise à jour : 26 décembre 2026.</p>
     <h3>Avant toute vente</h3>
@@ -1192,7 +1193,10 @@ function tick(now) {
 requestAnimationFrame(tick);
 window.__st = st; window.__cam = camera; window.__scene = scene; window.__inner = innerWall; window.__outer = outerWall; window.__proj = projectSlot; window.__focus = focusSlot; window.__open = openPrint; window.__frames = frames;
 </script>
-
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 
 </body>
 </html>
