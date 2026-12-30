@@ -2,6 +2,7 @@
 <html lang="fr" data-theme="nb">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>YAAY | boubou, robes et sacs</title>
 <link rel="icon" href="favicon.ico?v=30" sizes="any">
@@ -978,6 +979,7 @@ function openPrint() {
   showDetails(1000);
   setToggle('gallery');
   history.replaceState(null, '', '/piece/' + PRINTS[i].slug);
+  setCanon('/piece/' + PRINTS[i].slug);
 }
 function openFromCard(i, el) {
   const r = el.getBoundingClientRect();
@@ -991,6 +993,7 @@ function openFromCard(i, el) {
   fly({ x: r.left, y: r.top, w: r.width, h: r.height }, i, 300);
   showDetails(1000);
   history.replaceState(null, '', '/piece/' + PRINTS[i].slug);
+  setCanon('/piece/' + PRINTS[i].slug);
 }
 const legal = $('#legal');
 function openLegal(slug) {
@@ -1005,6 +1008,7 @@ function openLegal(slug) {
   $('#legalBody').innerHTML = item[1];
   st.mode = 'legal'; legal.classList.add('on'); legal.scrollTop = 0; setToggle('gallery');
   history.replaceState(null, '', '/' + slug);
+  setCanon('/' + slug);
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('.sitefoot a[data-legal]');
@@ -1019,6 +1023,7 @@ function backToGallery() {
   contact.classList.remove('on');
   legal.classList.remove('on');
   history.replaceState(null, '', '/');
+  setCanon('/');
   if (st.mode === 'page') {
     page.style.transition = reduce ? 'none' : 'opacity .3s ease'; page.style.opacity = 0;
     setTimeout(() => page.classList.remove('on'), reduce ? 0 : 300);
@@ -1041,6 +1046,7 @@ function openList() {
   pill.classList.remove('on');
   st.mode = 'list'; list.classList.add('on'); setToggle('list');
   history.replaceState(null, '', '/boutique');
+  setCanon('/boutique');
 }
 const contact = $('#contact');
 function openContact() {
@@ -1052,6 +1058,7 @@ function openContact() {
   pill.classList.remove('on');
   st.mode = 'contact'; contact.classList.add('on'); contact.scrollTop = 0; setToggle('gallery');
   history.replaceState(null, '', '/contact');
+  setCanon('/contact');
 }
 function setToggle(v) { document.querySelectorAll('#toggle button').forEach(b => b.classList.toggle('on', b.dataset.go === v)); }
 document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); a.dataset.go === 'list' ? openList() : a.dataset.go === 'contact' ? openContact() : backToGallery(); }));
@@ -1136,6 +1143,11 @@ document.querySelector('.checkout').addEventListener('click', () => {
   const url = SHOP.whatsapp ? `https://wa.me/${SHOP.whatsapp}?text=${text}` : SHOP.instagram;
   window.open(url, '_blank', 'noopener');
 });
+function setCanon(path) {
+  const url = 'https://www.yaay.design' + path;
+  document.querySelector('link[rel=canonical]').href = url;
+  document.querySelector('meta[property="og:url"]').content = url;
+}
 function currentRoute() {
   const path = decodeURIComponent(location.pathname.replace(/\/+$/, '') || '/');
   if (path !== '/' && path !== '/index.html') return path.replace(/^\//, '');
